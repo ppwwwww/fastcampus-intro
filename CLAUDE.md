@@ -48,9 +48,14 @@ pnpm dev           # 개발 서버 (http://localhost:3000)
 pnpm build         # 프로덕션 빌드
 pnpm start         # 빌드 결과 실행
 pnpm lint          # ESLint 검사
+pnpm lint:fix      # ESLint 검사 + 자동 수정
+pnpm test          # Vitest watch 모드 (저장할 때마다 재실행)
+pnpm test:run      # Vitest 1회 실행 (CI용)
+pnpm test:ui       # Vitest UI (브라우저에서 결과 확인)
+pnpm test:run src/lib/format.test.ts   # 테스트 파일 하나만 실행
 ```
 
-테스트 프레임워크는 설정되어 있지 않다.
+테스트는 **Vitest + React Testing Library**(jsdom 환경)를 사용한다. 설정은 `vitest.config.mts`, `vitest.setup.ts`. 테스트 파일은 대상 파일 옆에 `*.test.ts(x)`로 둔다 (`src/**` 아래만 수집). 규칙(`docs/lecture-notes/02-testing.md`): 한 테스트 = 한 가지 단언, Given–When–Then 주석, `getByRole`/`getByText` 같은 의미 기반 쿼리 사용(`getByTestId` 남용 금지), 비동기는 `findBy*`/`waitFor`.
 
 ## 아키텍처
 
