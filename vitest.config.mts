@@ -11,11 +11,14 @@ export default defineConfig({
     },
   },
   test: {
-    // 컴포넌트를 그려볼 수 있도록 브라우저 비슷한 환경(jsdom)에서 실행한다.
-    environment: "jsdom",
+    // API·DB 테스트는 Node 환경에서 실행한다.
+    // (화면 컴포넌트 테스트는 파일 맨 위에 `// @vitest-environment jsdom` 을 적는다.)
+    environment: "node",
+    globalSetup: ["./vitest.global-setup.ts"],
     setupFiles: ["./vitest.setup.ts"],
+    // SQLite 파일 잠금을 피하기 위해 테스트 파일을 순차 실행한다.
+    fileParallelism: false,
     include: ["src/**/*.test.{ts,tsx}"],
-    // 아직 테스트 파일이 없어도 실패로 처리하지 않는다 (실습 시작 지점).
     passWithNoTests: true,
   },
 });

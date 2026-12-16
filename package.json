@@ -12,8 +12,8 @@
     "test:run": "vitest run",
     "test:ui": "vitest --ui",
     "postinstall": "prisma generate",
-    "db:migrate": "prisma migrate dev",
-    "db:seed": "prisma db seed"
+    "db:seed": "prisma db seed",
+    "db:push": "prisma db push"
   },
   "dependencies": {
     "@prisma/adapter-better-sqlite3": "^7.10.1",
